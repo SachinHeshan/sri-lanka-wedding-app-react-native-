@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert, Dimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import app from './firebaseConfig';
+import { getAuth, onAuthStateChanged, updateProfile, User } from 'firebase/auth';
 
 interface ProfileScreenProps {
   navigation: any;
@@ -9,16 +11,43 @@ interface ProfileScreenProps {
 const { width } = Dimensions.get('window');
 
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
+  const [username, setUsername] = useState('');
   const [coupleName, setCoupleName] = useState('John & Jane');
   const [weddingDate, setWeddingDate] = useState('2026-06-15');
   const [venue, setVenue] = useState('Grand Ballroom');
   const [guestCount, setGuestCount] = useState('150');
   const [budget, setBudget] = useState('25000');
   const [activeTab, setActiveTab] = useState('Settings');
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
 
-  const saveProfile = () => {
-    // In a real app, you would save this to a database
-    Alert.alert('Success', 'Profile saved successfully!');
+  useEffect(() => {
+    const auth = getAuth(app);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setCurrentUser(user);
+        setUsername(user.displayName || '');
+      } else {
+        setCurrentUser(null);
+      }
+    });
+    
+    return unsubscribe;
+  }, []);
+
+  const saveProfile = async () => {
+    try {
+      if (currentUser) {
+        await updateProfile(currentUser, {
+          displayName: username
+        });
+      }
+      
+      // In a real app, you would save this to a database
+      Alert.alert('Success', 'Profile saved successfully!');
+    } catch (error) {
+      console.error('Error saving profile:', error);
+      Alert.alert('Error', 'Failed to save profile. Please try again.');
+    }
   };
 
   return (
@@ -30,6 +59,16 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
       
       <ScrollView style={styles.content}>
         <View style={styles.form}>
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Username</Text>
+            <TextInput
+              style={styles.input}
+              value={username}
+              onChangeText={setUsername}
+              placeholder="Enter your username"
+            />
+          </View>
+          
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Couple Names</Text>
             <TextInput
@@ -212,7 +251,6 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderRadius: 30,
     alignItems: 'center',
-    marginTop: 20,
     elevation: 3,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

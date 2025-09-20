@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, StatusBar, Dimensions } from 'react-native';
 import app from './firebaseConfig';
-import { getAuth, signOut } from 'firebase/auth';
+import { getAuth, signOut, onAuthStateChanged, User } from 'firebase/auth';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialIcons } from '@expo/vector-icons';
 
@@ -11,8 +11,29 @@ interface HomeScreenProps {
   navigation: any;
 }
 
+interface Category {
+  id: number;
+  title: string;
+  icon: 'location-on' | 'photo-camera' | 'spa' | 'restaurant' | 'music-note' | 'local-florist';
+  image: string;
+}
+
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const [activeTab, setActiveTab] = useState('Home');
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  
+  useEffect(() => {
+    const auth = getAuth(app);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setCurrentUser(user);
+      } else {
+        setCurrentUser(null);
+      }
+    });
+    
+    return unsubscribe;
+  }, []);
   
   const handleSignOut = async () => {
     try {
@@ -33,13 +54,13 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     { id: 6, title: 'Catering Service', provider: 'Gourmet Delights', rating: 4.9, price: '$1800', discount: '12% off', image: 'https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
   ];
 
-  const categories = [
-    { id: 1, title: 'Venue', image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { id: 2, title: 'Photography', image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { id: 3, title: 'Beauty', image: 'https://img.freepik.com/free-photo/close-up-collection-make-up-beauty-products_23-2148620012.jpg?semt=ais_incoming&w=740&q=80' },
-    { id: 4, title: 'Catering', image: 'https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { id: 5, title: 'Music', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { id: 6, title: 'Flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+  const categories: Category[] = [
+    { id: 1, title: 'Venue', icon: 'location-on', image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { id: 2, title: 'Photography', icon: 'photo-camera', image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { id: 3, title: 'Beauty', icon: 'spa', image: 'https://img.freepik.com/free-photo/close-up-collection-make-up-beauty-products_23-2148620012.jpg?semt=ais_incoming&w=740&q=80' },
+    { id: 4, title: 'Catering', icon: 'restaurant', image: 'https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { id: 5, title: 'Music', icon: 'music-note', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { id: 6, title: 'Flowers', icon: 'local-florist', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
   ];
 
   const renderRating = (rating: number) => {
@@ -59,31 +80,38 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fdf6f0" />
       
       {/* Header */}
-      <View style={styles.header}>
+      <LinearGradient
+        colors={['#fdf6f0', '#fae9dd']}
+        style={styles.header}
+      >
         <View style={styles.headerContent}>
           <View style={styles.userInfo}>
-            <Image 
-              source={{ uri: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80' }} 
-              style={styles.profileImage}
-            />
+            <View style={styles.profileImageContainer}>
+              <Image 
+                source={{ uri: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80' }} 
+                style={styles.profileImage}
+              />
+            </View>
             <View style={styles.userText}>
               <Text style={styles.welcomeText}>Welcome back,</Text>
-              <Text style={styles.userName}>John & Jane</Text>
+              <Text style={styles.userName}>{currentUser?.displayName || 'User'}</Text>
             </View>
           </View>
           <View style={styles.headerActions}>
             <TouchableOpacity style={styles.iconButton} onPress={() => navigation.navigate('Notifications')}>
-              <MaterialIcons name="notifications" size={24} color="#333" />
-              <View style={styles.notificationBadge}>
-                <Text style={styles.badgeText}>3</Text>
+              <View style={styles.notificationIconContainer}>
+                <MaterialIcons name="notifications" size={24} color="#7d5a50" />
+                <View style={styles.notificationBadge}>
+                  <Text style={styles.badgeText}>3</Text>
+                </View>
               </View>
             </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </LinearGradient>
       
       <ScrollView showsVerticalScrollIndicator={false} style={styles.content}>
         {/* Hero Section */}
@@ -115,7 +143,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               style={styles.quickActionCard}
               onPress={() => navigation.navigate('WeddingPackage')}
             >
-              <MaterialIcons name="shopping-cart" size={24} color="#d4af37" />
+              <LinearGradient
+                colors={['#f8e0c8', '#f3cfaf']}
+                style={styles.quickActionIconContainer}
+              >
+                <MaterialIcons name="shopping-cart" size={24} color="#7d5a50" />
+              </LinearGradient>
               <Text style={styles.quickActionText}>My Package</Text>
             </TouchableOpacity>
             
@@ -123,7 +156,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               style={styles.quickActionCard}
               onPress={() => navigation.navigate('VendorDirectory')}
             >
-              <MaterialIcons name="search" size={24} color="#d4af37" />
+              <LinearGradient
+                colors={['#f8e0c8', '#f3cfaf']}
+                style={styles.quickActionIconContainer}
+              >
+                <MaterialIcons name="search" size={24} color="#7d5a50" />
+              </LinearGradient>
               <Text style={styles.quickActionText}>Find Vendors</Text>
             </TouchableOpacity>
             
@@ -131,7 +169,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               style={styles.quickActionCard}
               onPress={() => navigation.navigate('Checklist')}
             >
-              <MaterialIcons name="event-note" size={24} color="#d4af37" />
+              <LinearGradient
+                colors={['#f8e0c8', '#f3cfaf']}
+                style={styles.quickActionIconContainer}
+              >
+                <MaterialIcons name="event-note" size={24} color="#7d5a50" />
+              </LinearGradient>
               <Text style={styles.quickActionText}>Checklist</Text>
             </TouchableOpacity>
             
@@ -139,7 +182,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               style={styles.quickActionCard}
               onPress={() => navigation.navigate('BudgetTracker')}
             >
-              <MaterialIcons name="account-balance-wallet" size={24} color="#d4af37" />
+              <LinearGradient
+                colors={['#f8e0c8', '#f3cfaf']}
+                style={styles.quickActionIconContainer}
+              >
+                <MaterialIcons name="account-balance-wallet" size={24} color="#7d5a50" />
+              </LinearGradient>
               <Text style={styles.quickActionText}>Budget</Text>
             </TouchableOpacity>
           </View>
@@ -160,9 +208,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
                 style={styles.categoryCard}
                 onPress={() => navigation.navigate('VendorDirectory', { category: category.title })}
               >
-                <View style={styles.categoryImageContainer}>
-                  <Image source={{ uri: category.image }} style={styles.categoryImage} />
-                </View>
+                <LinearGradient
+                  colors={['#fdf6f0', '#fae9dd']}
+                  style={styles.categoryIconContainer}
+                >
+                  <MaterialIcons name={category.icon} size={28} color="#7d5a50" />
+                </LinearGradient>
                 <Text style={styles.categoryTitle}>{category.title}</Text>
               </TouchableOpacity>
             ))}
@@ -210,12 +261,15 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
       </ScrollView>
       
       {/* Bottom Navigation */}
-      <View style={styles.bottomNav}>
+      <LinearGradient
+        colors={['#fdf6f0', '#fae9dd']}
+        style={styles.bottomNav}
+      >
         <TouchableOpacity 
           style={[styles.navItem, activeTab === 'Home' && styles.activeNavItem]} 
           onPress={() => setActiveTab('Home')}
         >
-          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#7d5a50' : '#b4846c'} />
           <Text style={[styles.navText, activeTab === 'Home' && styles.activeNavText]}>Home</Text>
         </TouchableOpacity>
         
@@ -226,7 +280,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             navigation.navigate('VendorDirectory');
           }}
         >
-          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#7d5a50' : '#b4846c'} />
           <Text style={[styles.navText, activeTab === 'Search' && styles.activeNavText]}>Search</Text>
         </TouchableOpacity>
         
@@ -237,7 +291,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             navigation.navigate('WeddingPackage');
           }}
         >
-          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#7d5a50' : '#b4846c'} />
           <Text style={[styles.navText, activeTab === 'Package' && styles.activeNavText]}>Package</Text>
         </TouchableOpacity>
         
@@ -248,7 +302,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             navigation.navigate('Checklist');
           }}
         >
-          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#7d5a50' : '#b4846c'} />
           <Text style={[styles.navText, activeTab === 'Plan' && styles.activeNavText]}>Plan</Text>
         </TouchableOpacity>
         
@@ -259,10 +313,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             navigation.navigate('Profile');
           }}
         >
-          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#7d5a50' : '#b4846c'} />
           <Text style={[styles.navText, activeTab === 'Settings' && styles.activeNavText]}>Settings</Text>
         </TouchableOpacity>
-      </View>
+      </LinearGradient>
     </View>
   );
 };
@@ -270,15 +324,19 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: '#fdf6f0',
   },
   header: {
-    backgroundColor: '#fff',
     paddingHorizontal: 20,
-    paddingTop: 36,
-    paddingBottom: 36,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    paddingTop: 50,
+    paddingBottom: 20,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
   },
   headerContent: {
     flexDirection: 'row',
@@ -289,24 +347,39 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  profileImageContainer: {
+    width: 55,
+    height: 55,
+    borderRadius: 27.5,
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+  },
   profileImage: {
     width: 50,
     height: 50,
     borderRadius: 25,
-    marginRight: 15,
   },
   userText: {
     justifyContent: 'center',
   },
   welcomeText: {
     fontSize: 14,
-    color: '#666',
+    color: '#b4846c',
+    fontFamily: 'sans-serif-light',
   },
   userName: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: '600',
+    color: '#7d5a50',
     marginTop: 2,
+    fontFamily: 'sans-serif-medium',
   },
   headerActions: {
     flexDirection: 'row',
@@ -315,16 +388,31 @@ const styles = StyleSheet.create({
   iconButton: {
     position: 'relative',
   },
+  notificationIconContainer: {
+    backgroundColor: '#fff',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+  },
   notificationBadge: {
     position: 'absolute',
-    top: -5,
-    right: -5,
-    backgroundColor: '#F44336',
+    top: -2,
+    right: -2,
+    backgroundColor: '#e67e73',
     width: 18,
     height: 18,
     borderRadius: 9,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#fae9dd',
   },
   badgeText: {
     color: '#fff',
@@ -337,13 +425,13 @@ const styles = StyleSheet.create({
   heroSection: {
     height: 220,
     margin: 20,
-    borderRadius: 16,
+    borderRadius: 20,
     overflow: 'hidden',
     elevation: 5,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
   },
   heroImage: {
     width: '100%',
@@ -356,29 +444,43 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   heroTitle: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: 'bold',
     color: '#fff',
     marginBottom: 5,
+    fontFamily: 'sans-serif-medium',
+    textShadowColor: 'rgba(0, 0, 0, 0.5)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   heroSubtitle: {
     fontSize: 16,
     color: '#eee',
     marginBottom: 20,
+    fontFamily: 'sans-serif-light',
+    textShadowColor: 'rgba(0, 0, 0, 0.5)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   heroButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: '#7d5a50',
     paddingVertical: 12,
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     borderRadius: 25,
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
   },
   heroButtonText: {
     color: '#fff',
     fontWeight: '600',
     fontSize: 16,
+    fontFamily: 'sans-serif-medium',
   },
   buttonIcon: {
     marginLeft: 5,
@@ -394,14 +496,16 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '700',
-    color: '#333',
+    color: '#7d5a50',
+    fontFamily: 'sans-serif-medium',
   },
   seeAllText: {
     fontSize: 14,
-    color: '#d4af37',
+    color: '#b4846c',
     fontWeight: '600',
+    fontFamily: 'sans-serif-medium',
   },
   quickActions: {
     flexDirection: 'row',
@@ -410,22 +514,30 @@ const styles = StyleSheet.create({
   },
   quickActionCard: {
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 20,
+    borderRadius: 16,
+    padding: 15,
     alignItems: 'center',
-    width: '31%',
+    width: '23%',
     elevation: 3,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.1,
     shadowRadius: 6,
   },
+  quickActionIconContainer: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
   quickActionText: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '600',
-    color: '#333',
-    marginTop: 10,
+    color: '#7d5a50',
     textAlign: 'center',
+    fontFamily: 'sans-serif-medium',
   },
   categoriesGrid: {
     flexDirection: 'row',
@@ -433,34 +545,32 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   categoryCard: {
-    width: (width - 60) / 2, // Accounting for margins
+    width: (width - 60) / 3,
     backgroundColor: '#fff',
     borderRadius: 16,
-    padding: 12,
+    padding: 15,
     alignItems: 'center',
     marginBottom: 15,
     elevation: 3,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.1,
     shadowRadius: 6,
   },
-  categoryImageContainer: {
-    width: '100%',
-    height: 100,
-    borderRadius: 12,
-    overflow: 'hidden',
+  categoryIconContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: 8,
   },
-  categoryImage: {
-    width: '100%',
-    height: '100%',
-  },
   categoryTitle: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
-    color: '#333',
+    color: '#7d5a50',
     textAlign: 'center',
+    fontFamily: 'sans-serif-medium',
   },
   servicesScroll: {
     flexDirection: 'row',
@@ -474,7 +584,7 @@ const styles = StyleSheet.create({
     elevation: 3,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.1,
     shadowRadius: 6,
     overflow: 'hidden',
   },
@@ -486,9 +596,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 10,
     right: 10,
-    backgroundColor: '#F44336',
+    backgroundColor: '#e67e73',
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: 12,
     zIndex: 1,
   },
@@ -496,6 +606,7 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 12,
     fontWeight: 'bold',
+    fontFamily: 'sans-serif-medium',
   },
   serviceInfo: {
     padding: 12,
@@ -503,13 +614,15 @@ const styles = StyleSheet.create({
   serviceTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#333',
+    color: '#7d5a50',
     marginBottom: 3,
+    fontFamily: 'sans-serif-medium',
   },
   serviceProvider: {
     fontSize: 13,
-    color: '#666',
+    color: '#b4846c',
     marginBottom: 8,
+    fontFamily: 'sans-serif',
   },
   ratingAndPrice: {
     flexDirection: 'row',
@@ -523,8 +636,9 @@ const styles = StyleSheet.create({
   },
   ratingText: {
     fontSize: 12,
-    color: '#666',
+    color: '#b4846c',
     marginLeft: 4,
+    fontFamily: 'sans-serif',
   },
   priceContainer: {
     alignItems: 'flex-end',
@@ -532,35 +646,37 @@ const styles = StyleSheet.create({
   originalPrice: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#d4af37',
+    color: '#7d5a50',
+    fontFamily: 'sans-serif-medium',
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#fff',
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: '#f3d5c0',
   },
   navItem: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 5,
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
   },
   activeNavItem: {
     borderTopWidth: 3,
-    borderTopColor: '#d4af37',
+    borderTopColor: '#7d5a50',
     paddingTop: 2,
   },
   navText: {
     fontSize: 12,
-    color: '#666',
+    color: '#b4846c',
     marginTop: 3,
+    fontFamily: 'sans-serif',
   },
   activeNavText: {
-    color: '#d4af37',
+    color: '#7d5a50',
     fontWeight: '600',
+    fontFamily: 'sans-serif-medium',
   },
 });
 

@@ -1,23 +1,49 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert, Platform } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { MaterialIcons } from '@expo/vector-icons';
+import app from './firebaseConfig';
+import { getAuth, onAuthStateChanged, updateProfile, User } from 'firebase/auth';
 
 interface SetupScreenProps {
   navigation: any;
 }
 
 const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
+  const [username, setUsername] = useState('');
   const [location, setLocation] = useState('');
   const [weddingDate, setWeddingDate] = useState(new Date());
   const [budget, setBudget] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
-  const [errors, setErrors] = useState<{location?: string; budget?: string}>({});
+  const [errors, setErrors] = useState<{username?: string; location?: string; budget?: string}>({});
   const [activeTab, setActiveTab] = useState('Settings');
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const auth = getAuth(app);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setCurrentUser(user);
+        setUsername(user.displayName || '');
+      } else {
+        setCurrentUser(null);
+      }
+    });
+    
+    return unsubscribe;
+  }, []);
 
   const validateForm = () => {
     let valid = true;
-    const newErrors: {location?: string; budget?: string} = {};
+    const newErrors: {username?: string; location?: string; budget?: string} = {};
+    
+    if (!username.trim()) {
+      newErrors.username = 'Username is required';
+      valid = false;
+    } else if (username.length < 3) {
+      newErrors.username = 'Username must be at least 3 characters';
+      valid = false;
+    }
     
     if (!location.trim()) {
       newErrors.location = 'Location is required';
@@ -36,21 +62,33 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
     return valid;
   };
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (!validateForm()) return;
     
-    // In a real app, you would save this data to a database
-    // For now, we'll just navigate to the home screen
-    Alert.alert(
-      'Setup Complete!',
-      'Your wedding details have been saved.',
-      [
-        {
-          text: 'Continue',
-          onPress: () => navigation.navigate('Home'),
-        },
-      ]
-    );
+    try {
+      // Update the user's profile with their username
+      if (currentUser) {
+        await updateProfile(currentUser, {
+          displayName: username
+        });
+      }
+      
+      // In a real app, you would save this data to a database
+      // For now, we'll just navigate to the home screen
+      Alert.alert(
+        'Setup Complete!',
+        'Your wedding details have been saved.',
+        [
+          {
+            text: 'Continue',
+            onPress: () => navigation.navigate('Home'),
+          },
+        ]
+      );
+    } catch (error) {
+      console.error('Error saving profile:', error);
+      Alert.alert('Error', 'Failed to save profile. Please try again.');
+    }
   };
 
   const onChangeDate = (event: any, selectedDate?: Date) => {
@@ -76,6 +114,22 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
       </View>
       
       <View style={styles.form}>
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Username</Text>
+          <TextInput
+            style={[styles.input, errors.username && styles.inputError]}
+            value={username}
+            onChangeText={(text) => {
+              setUsername(text);
+              if (errors.username) {
+                setErrors({...errors, username: undefined});
+              }
+            }}
+            placeholder="Enter your username"
+          />
+          {errors.username ? <Text style={styles.errorText}>{errors.username}</Text> : null}
+        </View>
+        
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Wedding Location</Text>
           <TextInput

@@ -14,6 +14,7 @@ import PhotoGalleryScreen from './PhotoGalleryScreen';
 import VendorDirectoryScreen from './VendorDirectoryScreen';
 import SetupScreen from './SetupScreen';
 import WeddingPackageScreen from './WeddingPackageScreen';
+import VendorDetailScreen from './VendorDetailScreen';
 
 // Create a stack navigator
 const Stack = createNativeStackNavigator();
@@ -42,6 +43,11 @@ export default function App() {
           options={({ route }: any) => ({ 
             title: route.params?.searchQuery ? `Search Results` : 'Vendor Directory'
           })} 
+        />
+        <Stack.Screen name="VendorDetail" component={VendorDetailScreen} 
+          options={{ 
+            title: 'Vendor Details'
+          }} 
         />
         <Stack.Screen name="WeddingPackage" component={WeddingPackageScreen} 
           options={({ route }: any) => ({ 

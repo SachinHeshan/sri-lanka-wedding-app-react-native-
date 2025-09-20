@@ -1,22 +1,31 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import app from './firebaseConfig';
-import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+import { getAuth, createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 interface SignUpScreenProps {
   navigation: any;
 }
 
 const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<{email?: string; password?: string; confirmPassword?: string}>({});
+  const [errors, setErrors] = useState<{username?: string; email?: string; password?: string; confirmPassword?: string}>({});
 
   const validateForm = () => {
     let valid = true;
-    const newErrors: {email?: string; password?: string; confirmPassword?: string} = {};
+    const newErrors: {username?: string; email?: string; password?: string; confirmPassword?: string} = {};
+    
+    if (!username) {
+      newErrors.username = 'Username is required';
+      valid = false;
+    } else if (username.length < 3) {
+      newErrors.username = 'Username must be at least 3 characters';
+      valid = false;
+    }
     
     if (!email) {
       newErrors.email = 'Email is required';
@@ -53,6 +62,12 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
     try {
       const auth = getAuth(app);
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      
+      // Update the user's profile with their username
+      await updateProfile(userCredential.user, {
+        displayName: username
+      });
+      
       // Navigate to setup screen after successful sign up
       navigation.navigate('Setup');
     } catch (error: any) {
@@ -85,6 +100,23 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
       <Text style={styles.subtitle}>Join our wedding planning community</Text>
       
       <View style={styles.form}>
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={[styles.input, errors.username && styles.inputError]}
+            placeholder="Username"
+            value={username}
+            onChangeText={(text) => {
+              setUsername(text);
+              if (errors.username) {
+                setErrors({...errors, username: undefined});
+              }
+            }}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          {errors.username ? <Text style={styles.errorText}>{errors.username}</Text> : null}
+        </View>
+        
         <View style={styles.inputContainer}>
           <TextInput
             style={[styles.input, errors.email && styles.inputError]}

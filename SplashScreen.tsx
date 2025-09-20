@@ -1,12 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ImageBackground } from 'react-native';
 import WeddingIcon from './WeddingIcon';
+import app from './firebaseConfig';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
 
 interface SplashScreenProps {
   navigation: any;
 }
 
 const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
+  useEffect(() => {
+    const auth = getAuth(app);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // User is signed in, navigate to Home
+        navigation.navigate('Home');
+      }
+      // If no user, stay on splash screen
+    });
+    
+    // Clean up the listener when component unmounts
+    return unsubscribe;
+  }, [navigation]);
+
   return (
     <ImageBackground 
       source={require('./assets/images/splasherbackground.jpeg')} 

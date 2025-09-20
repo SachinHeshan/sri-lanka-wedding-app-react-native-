@@ -24,6 +24,7 @@ const { width } = Dimensions.get('window');
 
 const VendorDirectoryScreen: React.FC<VendorDirectoryScreenProps> = ({ navigation, route }) => {
   const [vendors, setVendors] = useState<Vendor[]>([
+    // Venues & Accommodation
     {
       id: '1',
       name: 'Elegant Venues',
@@ -38,30 +39,20 @@ const VendorDirectoryScreen: React.FC<VendorDirectoryScreenProps> = ({ navigatio
     },
     {
       id: '2',
-      name: 'Capture Moments',
-      category: 'Photography',
-      rating: 4.9,
-      reviews: 89,
-      location: 'Los Angeles, CA',
+      name: 'Beachside Resorts',
+      category: 'Accommodation',
+      rating: 4.6,
+      reviews: 98,
+      location: 'Miami, FL',
       priceRange: '$$$',
-      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
-      description: 'Professional wedding photography capturing your special moments',
-      contact: 'hello@capturemoments.com'
+      image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Beautiful beachfront accommodation for wedding guests',
+      contact: 'book@beachsideresorts.com'
     },
+    
+    // Food & Beverages
     {
       id: '3',
-      name: 'Floral Designs',
-      category: 'Florist',
-      rating: 4.7,
-      reviews: 67,
-      location: 'Miami, FL',
-      priceRange: '$$',
-      image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-      description: 'Beautiful floral arrangements for weddings and events',
-      contact: 'contact@floraldesigns.com'
-    },
-    {
-      id: '4',
       name: 'Sweet Celebrations',
       category: 'Catering',
       rating: 4.6,
@@ -73,7 +64,101 @@ const VendorDirectoryScreen: React.FC<VendorDirectoryScreenProps> = ({ navigatio
       contact: 'info@sweetcelebrations.com'
     },
     {
+      id: '4',
+      name: 'Divine Cakes',
+      category: 'Baker',
+      rating: 4.9,
+      reviews: 156,
+      location: 'Los Angeles, CA',
+      priceRange: '$$$',
+      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Custom wedding cakes and dessert tables',
+      contact: 'orders@divinecakes.com'
+    },
+    
+    // Photography & Videography
+    {
       id: '5',
+      name: 'Capture Moments',
+      category: 'Photography',
+      rating: 4.9,
+      reviews: 89,
+      location: 'Los Angeles, CA',
+      priceRange: '$$$',
+      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+      description: 'Professional wedding photography capturing your special moments',
+      contact: 'hello@capturemoments.com'
+    },
+    {
+      id: '6',
+      name: 'Cinematic Weddings',
+      category: 'Videography',
+      rating: 4.7,
+      reviews: 76,
+      location: 'Austin, TX',
+      priceRange: '$$$$',
+      image: 'https://images.unsplash.com/photo-1549777419-5f63c3ed7051?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Cinematic wedding films that tell your unique story',
+      contact: 'info@cinematicweddings.com'
+    },
+    
+    // Décor & Flowers
+    {
+      id: '7',
+      name: 'Floral Designs',
+      category: 'Florist',
+      rating: 4.7,
+      reviews: 67,
+      location: 'Miami, FL',
+      priceRange: '$$',
+      image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Beautiful floral arrangements for weddings and events',
+      contact: 'contact@floraldesigns.com'
+    },
+    {
+      id: '8',
+      name: 'Elegant Decor',
+      category: 'Decor',
+      rating: 4.5,
+      reviews: 83,
+      location: 'Dallas, TX',
+      priceRange: '$$$',
+      image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Stunning wedding decor and theme design',
+      contact: 'info@elegantdecor.com'
+    },
+    
+    // Attire & Accessories
+    {
+      id: '9',
+      name: 'Bridal Elegance',
+      category: 'Attire',
+      rating: 4.8,
+      reviews: 142,
+      location: 'New York, NY',
+      priceRange: '$$$$',
+      image: 'https://images.unsplash.com/photo-1596453584022-d4fd5f412efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Exquisite bridal gowns and accessories',
+      contact: 'appointments@bridalelegance.com'
+    },
+    
+    // Beauty & Personal Care
+    {
+      id: '10',
+      name: 'Bridal Beauty',
+      category: 'Beauty',
+      rating: 4.8,
+      reviews: 102,
+      location: 'San Francisco, CA',
+      priceRange: '$$',
+      image: 'https://images.unsplash.com/photo-1596466596120-2a8e4b5d1a51?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Professional bridal makeup and hair services',
+      contact: 'info@bridalbeauty.com'
+    },
+    
+    // Entertainment
+    {
+      id: '11',
       name: 'Harmony Strings',
       category: 'Music',
       rating: 4.9,
@@ -85,16 +170,72 @@ const VendorDirectoryScreen: React.FC<VendorDirectoryScreenProps> = ({ navigatio
       contact: 'book@harmonystings.com'
     },
     {
-      id: '6',
-      name: 'Bridal Beauty',
-      category: 'Beauty',
-      rating: 4.8,
-      reviews: 102,
-      location: 'San Francisco, CA',
+      id: '12',
+      name: 'DJ Supreme',
+      category: 'Entertainment',
+      rating: 4.7,
+      reviews: 115,
+      location: 'Las Vegas, NV',
       priceRange: '$$',
-      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
-      description: 'Professional bridal makeup and hair services',
-      contact: 'info@bridalbeauty.com'
+      image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Professional wedding DJ and entertainment services',
+      contact: 'book@djsupreme.com'
+    },
+    
+    // Transport
+    {
+      id: '13',
+      name: 'Classic Carriages',
+      category: 'Transport',
+      rating: 4.6,
+      reviews: 64,
+      location: 'Boston, MA',
+      priceRange: '$$',
+      image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Vintage and luxury wedding car rentals',
+      contact: 'info@classiccarriages.com'
+    },
+    
+    // Stationery & Gifts
+    {
+      id: '14',
+      name: 'Elegant Invites',
+      category: 'Stationery',
+      rating: 4.8,
+      reviews: 87,
+      location: 'Portland, OR',
+      priceRange: '$$',
+      image: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Custom wedding invitations and stationery',
+      contact: 'orders@elegantinvites.com'
+    },
+    
+    // Event Production
+    {
+      id: '15',
+      name: 'Perfect Lighting',
+      category: 'Lighting',
+      rating: 4.7,
+      reviews: 72,
+      location: 'Seattle, WA',
+      priceRange: '$$',
+      image: 'https://images.unsplash.com/photo-1519167758481-83f94dba1ff1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Specialized wedding lighting and effects',
+      contact: 'info@perfectlighting.com'
+    },
+    
+    // Other categories
+    {
+      id: '16',
+      name: 'Honeymoon Escapes',
+      category: 'Travel',
+      rating: 4.9,
+      reviews: 203,
+      location: 'Nationwide',
+      priceRange: '$$$$',
+      image: 'https://images.unsplash.com/photo-1569949381669-ecf31ae8e613?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Luxury honeymoon planning and travel services',
+      contact: 'book@honeymoonescapes.com'
     },
   ]);
   
@@ -113,7 +254,11 @@ const VendorDirectoryScreen: React.FC<VendorDirectoryScreenProps> = ({ navigatio
     }
   }, [route.params?.searchQuery, route.params?.category]);
   
-  const categories = ['All', 'Venue', 'Photography', 'Florist', 'Catering', 'Music', 'Beauty'];
+  const categories = [
+    'All', 'Venue', 'Accommodation', 'Catering', 'Baker', 'Photography', 
+    'Videography', 'Florist', 'Decor', 'Attire', 'Beauty', 'Music', 
+    'Entertainment', 'Transport', 'Stationery', 'Lighting', 'Travel'
+  ];
 
   const filteredVendors = vendors.filter(vendor => {
     const matchesSearch = vendor.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -209,7 +354,11 @@ const VendorDirectoryScreen: React.FC<VendorDirectoryScreenProps> = ({ navigatio
         <Text style={styles.resultsText}>{filteredVendors.length} vendors found</Text>
         
         {filteredVendors.map(vendor => (
-          <View key={vendor.id} style={styles.vendorCard}>
+          <TouchableOpacity 
+            key={vendor.id} 
+            style={styles.vendorCard}
+            onPress={() => navigation.navigate('VendorDetail', { vendor })}
+          >
             <Image source={{ uri: vendor.image }} style={styles.vendorImage} />
             <View style={styles.vendorInfo}>
               <View style={styles.vendorHeader}>
@@ -233,19 +382,25 @@ const VendorDirectoryScreen: React.FC<VendorDirectoryScreenProps> = ({ navigatio
               <View style={styles.vendorActions}>
                 <TouchableOpacity 
                   style={styles.contactButton} 
-                  onPress={() => contactVendor(vendor)}
+                  onPress={(e) => {
+                    e.stopPropagation();
+                    contactVendor(vendor);
+                  }}
                 >
                   <Text style={styles.contactButtonText}>Contact</Text>
                 </TouchableOpacity>
                 <TouchableOpacity 
                   style={styles.saveButton} 
-                  onPress={() => addToPackage(vendor)}
+                  onPress={(e) => {
+                    e.stopPropagation();
+                    addToPackage(vendor);
+                  }}
                 >
                   <Text style={styles.saveButtonText}>Add to Package</Text>
                 </TouchableOpacity>
               </View>
             </View>
-          </View>
+          </TouchableOpacity>
         ))}
       </ScrollView>
       
