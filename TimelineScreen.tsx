@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert, Platform } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import theme from './theme'; // Import the theme
 
 interface TimelineEvent {
   id: string;
@@ -191,7 +192,7 @@ const TimelineScreen: React.FC<TimelineScreenProps> = ({ navigation }) => {
             navigation.navigate('Home');
           }}
         >
-          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Home' && styles.activeNavText]}>Home</Text>
         </TouchableOpacity>
         
@@ -202,7 +203,7 @@ const TimelineScreen: React.FC<TimelineScreenProps> = ({ navigation }) => {
             navigation.navigate('VendorDirectory');
           }}
         >
-          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Search' && styles.activeNavText]}>Search</Text>
         </TouchableOpacity>
         
@@ -213,7 +214,7 @@ const TimelineScreen: React.FC<TimelineScreenProps> = ({ navigation }) => {
             navigation.navigate('WeddingPackage');
           }}
         >
-          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Package' && styles.activeNavText]}>Package</Text>
         </TouchableOpacity>
         
@@ -224,7 +225,7 @@ const TimelineScreen: React.FC<TimelineScreenProps> = ({ navigation }) => {
             navigation.navigate('Checklist');
           }}
         >
-          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Plan' && styles.activeNavText]}>Plan</Text>
         </TouchableOpacity>
         
@@ -235,7 +236,7 @@ const TimelineScreen: React.FC<TimelineScreenProps> = ({ navigation }) => {
             navigation.navigate('Profile');
           }}
         >
-          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Settings' && styles.activeNavText]}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -246,59 +247,60 @@ const TimelineScreen: React.FC<TimelineScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
   header: {
     padding: 20,
     paddingTop: 60,
     alignItems: 'center',
-    backgroundColor: '#f8f8f8',
+    backgroundColor: theme.gray100,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     marginBottom: 5,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.gray600,
   },
   formContainer: {
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 15,
   },
   timePicker: {
     padding: 15,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     marginBottom: 15,
     alignItems: 'center',
   },
   timeText: {
     fontSize: 16,
-    color: '#333',
+    color: theme.primary,
   },
   input: {
     width: '100%',
     padding: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     marginBottom: 15,
+    color: theme.primary,
   },
   textArea: {
     height: 80,
@@ -310,32 +312,32 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   addButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 8,
   },
   updateButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 8,
     marginLeft: 10,
   },
   cancelButton: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.secondary,
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#d4af37',
+    borderColor: theme.primary,
   },
   cancelButtonText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: 'bold',
   },
   buttonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
   },
   eventsContainer: {
@@ -354,20 +356,20 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
   },
   timelineLine: {
     width: 2,
     height: '100%',
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
   },
   eventContent: {
     flex: 1,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     borderRadius: 10,
     padding: 15,
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: theme.borderLight,
   },
   eventHeader: {
     flexDirection: 'row',
@@ -376,13 +378,13 @@ const styles = StyleSheet.create({
   },
   eventTime: {
     fontSize: 14,
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: 'bold',
   },
   eventTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginTop: 3,
   },
   eventActions: {
@@ -392,26 +394,26 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   editButtonText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: 'bold',
   },
   deleteButton: {
   },
   deleteButtonText: {
-    color: '#F44336',
+    color: theme.primary,
     fontWeight: 'bold',
   },
   eventDescription: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: theme.borderLight,
   },
   navItem: {
     alignItems: 'center',
@@ -421,16 +423,16 @@ const styles = StyleSheet.create({
   },
   activeNavItem: {
     borderTopWidth: 3,
-    borderTopColor: '#d4af37',
+    borderTopColor: theme.primary,
     paddingTop: 2,
   },
   navText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   activeNavText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: '600',
   },
 });

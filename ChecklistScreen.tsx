@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import theme from './theme'; // Import the theme
 
 interface ChecklistItem {
   id: string;
@@ -104,7 +105,7 @@ const ChecklistScreen: React.FC<ChecklistScreenProps> = ({ navigation }) => {
             navigation.navigate('Home');
           }}
         >
-          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Home' && styles.activeNavText]}>Home</Text>
         </TouchableOpacity>
         
@@ -115,7 +116,7 @@ const ChecklistScreen: React.FC<ChecklistScreenProps> = ({ navigation }) => {
             navigation.navigate('VendorDirectory');
           }}
         >
-          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Search' && styles.activeNavText]}>Search</Text>
         </TouchableOpacity>
         
@@ -126,7 +127,7 @@ const ChecklistScreen: React.FC<ChecklistScreenProps> = ({ navigation }) => {
             navigation.navigate('WeddingPackage');
           }}
         >
-          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Package' && styles.activeNavText]}>Package</Text>
         </TouchableOpacity>
         
@@ -134,7 +135,7 @@ const ChecklistScreen: React.FC<ChecklistScreenProps> = ({ navigation }) => {
           style={[styles.navItem, activeTab === 'Plan' && styles.activeNavItem]} 
           onPress={() => setActiveTab('Plan')}
         >
-          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Plan' && styles.activeNavText]}>Plan</Text>
         </TouchableOpacity>
         
@@ -145,7 +146,7 @@ const ChecklistScreen: React.FC<ChecklistScreenProps> = ({ navigation }) => {
             navigation.navigate('Profile');
           }}
         >
-          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Settings' && styles.activeNavText]}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -156,25 +157,25 @@ const ChecklistScreen: React.FC<ChecklistScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
   header: {
     padding: 20,
     paddingTop: 60,
     alignItems: 'center',
-    backgroundColor: '#f8f8f8',
+    backgroundColor: theme.gray100,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     marginBottom: 5,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.gray600,
   },
   content: {
     flex: 1,
@@ -186,54 +187,54 @@ const styles = StyleSheet.create({
   categoryTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 10,
     paddingBottom: 5,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   checklistItem: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: theme.borderLight,
   },
   checkbox: {
     width: 24,
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 15,
   },
   checkboxCompleted: {
-    backgroundColor: '#d4af37',
-    borderColor: '#d4af37',
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
   },
   checkmark: {
-    color: '#fff',
+    color: theme.buttonText,
     fontSize: 14,
     fontWeight: 'bold',
   },
   itemText: {
     fontSize: 16,
-    color: '#333',
+    color: theme.primary,
     flex: 1,
   },
   itemTextCompleted: {
     textDecorationLine: 'line-through',
-    color: '#999',
+    color: theme.gray600,
   },
   statsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
-    backgroundColor: '#f8f8f8',
+    borderTopColor: theme.borderLight,
+    backgroundColor: theme.gray100,
   },
   statBox: {
     alignItems: 'center',
@@ -241,20 +242,20 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
   },
   statLabel: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: theme.borderLight,
   },
   navItem: {
     alignItems: 'center',
@@ -264,16 +265,16 @@ const styles = StyleSheet.create({
   },
   activeNavItem: {
     borderTopWidth: 3,
-    borderTopColor: '#d4af37',
+    borderTopColor: theme.primary,
     paddingTop: 2,
   },
   navText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   activeNavText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: '600',
   },
 });

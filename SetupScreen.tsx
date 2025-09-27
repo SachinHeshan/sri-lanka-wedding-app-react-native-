@@ -4,6 +4,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { MaterialIcons } from '@expo/vector-icons';
 import app from './firebaseConfig';
 import { getAuth, onAuthStateChanged, updateProfile, User } from 'firebase/auth';
+import theme from './theme'; // Import the theme
 
 interface SetupScreenProps {
   navigation: any;
@@ -197,7 +198,7 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
             navigation.navigate('Home');
           }}
         >
-          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Home' && styles.activeNavText]}>Home</Text>
         </TouchableOpacity>
         
@@ -208,7 +209,7 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
             navigation.navigate('VendorDirectory');
           }}
         >
-          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Search' && styles.activeNavText]}>Search</Text>
         </TouchableOpacity>
         
@@ -219,7 +220,7 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
             navigation.navigate('WeddingPackage');
           }}
         >
-          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Package' && styles.activeNavText]}>Package</Text>
         </TouchableOpacity>
         
@@ -230,7 +231,7 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
             navigation.navigate('Checklist');
           }}
         >
-          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Plan' && styles.activeNavText]}>Plan</Text>
         </TouchableOpacity>
         
@@ -238,7 +239,7 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
           style={[styles.navItem, activeTab === 'Settings' && styles.activeNavItem]} 
           onPress={() => setActiveTab('Settings')}
         >
-          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Settings' && styles.activeNavText]}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -249,25 +250,25 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
   header: {
     padding: 20,
     paddingTop: 60,
     alignItems: 'center',
-    backgroundColor: '#f8f8f8',
+    backgroundColor: theme.gray100,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     marginBottom: 5,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.gray600,
   },
   form: {
     padding: 20,
@@ -278,24 +279,25 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 8,
   },
   input: {
     width: '100%',
     padding: 15,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
+    color: theme.primary,
   },
   inputError: {
-    borderColor: '#ff6b6b',
+    borderColor: theme.primary,
     borderWidth: 2,
   },
   errorText: {
-    color: '#ff6b6b',
+    color: theme.primary,
     fontSize: 12,
     marginTop: 5,
     marginLeft: 5,
@@ -304,23 +306,23 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 15,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     alignItems: 'center',
   },
   dateText: {
     fontSize: 16,
-    color: '#333',
+    color: theme.primary,
   },
   continueButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 15,
     borderRadius: 30,
     alignItems: 'center',
     marginTop: 30,
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: theme.primary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
@@ -328,15 +330,15 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: theme.buttonText,
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: theme.borderLight,
   },
   navItem: {
     alignItems: 'center',
@@ -346,16 +348,16 @@ const styles = StyleSheet.create({
   },
   activeNavItem: {
     borderTopWidth: 3,
-    borderTopColor: '#d4af37',
+    borderTopColor: theme.primary,
     paddingTop: 2,
   },
   navText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   activeNavText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: '600',
   },
 });

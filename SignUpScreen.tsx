@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import app from './firebaseConfig';
 import { getAuth, createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import theme from './theme'; // Import the theme
 
 interface SignUpScreenProps {
   navigation: any;
@@ -177,7 +178,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
           disabled={loading}
         >
           {loading ? (
-            <ActivityIndicator size="small" color="#fff" />
+            <ActivityIndicator size="small" color={theme.buttonText} />
           ) : (
             <Text style={styles.buttonText}>Sign Up</Text>
           )}
@@ -197,7 +198,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
@@ -205,12 +206,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     marginBottom: 10,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.textSecondary,
     marginBottom: 30,
   },
   form: {
@@ -223,49 +224,50 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 15,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
+    color: theme.textPrimary,
   },
   inputError: {
-    borderColor: '#ff6b6b',
+    borderColor: theme.primary,
     borderWidth: 2,
   },
   errorText: {
-    color: '#ff6b6b',
+    color: theme.primary,
     fontSize: 12,
     marginTop: 5,
     marginLeft: 5,
   },
   signUpButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 15,
     borderRadius: 30,
     alignItems: 'center',
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: theme.primary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
   },
   disabledButton: {
-    backgroundColor: '#b89a4f',
+    backgroundColor: theme.gray600,
   },
   buttonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: theme.buttonText,
   },
   footer: {
     flexDirection: 'row',
     marginTop: 30,
   },
   footerText: {
-    color: '#666',
+    color: theme.textSecondary,
   },
   link: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: 'bold',
   },
 });

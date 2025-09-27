@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import theme from './theme'; // Import the theme
 
 interface BudgetItem {
   id: string;
@@ -86,9 +87,9 @@ const BudgetTrackerScreen: React.FC<BudgetTrackerScreenProps> = ({ navigation })
     const spend = parseFloat(spent || '0');
     const percentage = alloc > 0 ? (spend / alloc) * 100 : 0;
     
-    if (percentage > 100) return '#F44336'; // Red - over budget
-    if (percentage > 90) return '#FF9800'; // Orange - warning
-    return '#4CAF50'; // Green - on track
+    if (percentage > 100) return theme.primary; // Black - over budget
+    if (percentage > 90) return theme.gray700; // Dark gray - warning
+    return theme.gray600; // Gray - on track
   };
 
   return (
@@ -226,7 +227,7 @@ const BudgetTrackerScreen: React.FC<BudgetTrackerScreenProps> = ({ navigation })
             navigation.navigate('Home');
           }}
         >
-          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Home' && styles.activeNavText]}>Home</Text>
         </TouchableOpacity>
         
@@ -237,7 +238,7 @@ const BudgetTrackerScreen: React.FC<BudgetTrackerScreenProps> = ({ navigation })
             navigation.navigate('VendorDirectory');
           }}
         >
-          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Search' && styles.activeNavText]}>Search</Text>
         </TouchableOpacity>
         
@@ -248,7 +249,7 @@ const BudgetTrackerScreen: React.FC<BudgetTrackerScreenProps> = ({ navigation })
             navigation.navigate('WeddingPackage');
           }}
         >
-          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Package' && styles.activeNavText]}>Package</Text>
         </TouchableOpacity>
         
@@ -259,7 +260,7 @@ const BudgetTrackerScreen: React.FC<BudgetTrackerScreenProps> = ({ navigation })
             navigation.navigate('Checklist');
           }}
         >
-          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Plan' && styles.activeNavText]}>Plan</Text>
         </TouchableOpacity>
         
@@ -270,7 +271,7 @@ const BudgetTrackerScreen: React.FC<BudgetTrackerScreenProps> = ({ navigation })
             navigation.navigate('Profile');
           }}
         >
-          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Settings' && styles.activeNavText]}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -281,72 +282,73 @@ const BudgetTrackerScreen: React.FC<BudgetTrackerScreenProps> = ({ navigation })
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
   header: {
     padding: 20,
     paddingTop: 60,
     alignItems: 'center',
-    backgroundColor: '#f8f8f8',
+    backgroundColor: theme.gray100,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     marginBottom: 5,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.gray600,
   },
   summaryContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     padding: 20,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: theme.gray100,
   },
   summaryCard: {
     alignItems: 'center',
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
     marginBottom: 5,
   },
   summaryValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
   },
   negativeValue: {
-    color: '#F44336',
+    color: theme.primary,
   },
   formContainer: {
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 15,
   },
   input: {
     width: '100%',
     padding: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     marginBottom: 15,
+    color: theme.primary,
   },
   inputLabel: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
     marginBottom: 5,
   },
   row: {
@@ -362,32 +364,32 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   addButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 8,
   },
   updateButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 8,
     marginLeft: 10,
   },
   cancelButton: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.secondary,
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#d4af37',
+    borderColor: theme.primary,
   },
   cancelButtonText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: 'bold',
   },
   buttonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
   },
   itemsContainer: {
@@ -395,12 +397,12 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   itemCard: {
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     borderRadius: 10,
     padding: 15,
     marginBottom: 15,
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: theme.borderLight,
   },
   itemHeader: {
     flexDirection: 'row',
@@ -411,7 +413,7 @@ const styles = StyleSheet.create({
   itemCategory: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
   },
   itemActions: {
     flexDirection: 'row',
@@ -420,13 +422,13 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   editButtonText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: 'bold',
   },
   deleteButton: {
   },
   deleteButtonText: {
-    color: '#F44336',
+    color: theme.primary,
     fontWeight: 'bold',
   },
   amountRow: {
@@ -435,23 +437,23 @@ const styles = StyleSheet.create({
   },
   amountLabel: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
   },
   amountValue: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
   },
   progressBarContainer: {
     height: 10,
-    backgroundColor: '#e0e0e0',
+    backgroundColor: theme.gray300,
     borderRadius: 5,
     marginVertical: 10,
     overflow: 'hidden',
   },
   progressBar: {
     height: '100%',
-    backgroundColor: '#4CAF50',
+    backgroundColor: theme.gray600,
     borderRadius: 5,
   },
   progressInfo: {
@@ -461,20 +463,20 @@ const styles = StyleSheet.create({
   },
   progressText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
   },
   remainingText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     fontWeight: 'bold',
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: theme.borderLight,
   },
   navItem: {
     alignItems: 'center',
@@ -484,16 +486,16 @@ const styles = StyleSheet.create({
   },
   activeNavItem: {
     borderTopWidth: 3,
-    borderTopColor: '#d4af37',
+    borderTopColor: theme.primary,
     paddingTop: 2,
   },
   navText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   activeNavText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: '600',
   },
 });

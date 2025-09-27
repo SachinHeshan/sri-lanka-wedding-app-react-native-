@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, Alert, Dimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import theme from './theme'; // Import the theme
 
 interface Service {
   id: number;
@@ -104,7 +105,7 @@ const VendorDetailScreen: React.FC<VendorDetailScreenProps> = ({ navigation, rou
           key={i} 
           name={i <= rating ? 'star' : 'star-border'} 
           size={16} 
-          color={i <= rating ? '#FFD700' : '#ccc'} 
+          color={i <= rating ? theme.primary : theme.gray400} 
         />
       );
     }
@@ -160,7 +161,7 @@ const VendorDetailScreen: React.FC<VendorDetailScreenProps> = ({ navigation, rou
             style={styles.headerImage}
           />
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-            <MaterialIcons name="arrow-back" size={24} color="#fff" />
+            <MaterialIcons name="arrow-back" size={24} color={theme.secondary} />
           </TouchableOpacity>
         </View>
 
@@ -187,7 +188,7 @@ const VendorDetailScreen: React.FC<VendorDetailScreenProps> = ({ navigation, rou
             </View>
             {vendorData.location && (
               <View style={styles.locationContainer}>
-                <MaterialIcons name="location-on" size={16} color="#666" />
+                <MaterialIcons name="location-on" size={16} color={theme.gray600} />
                 <Text style={styles.locationText}>{vendorData.location}</Text>
               </View>
             )}
@@ -226,11 +227,11 @@ const VendorDetailScreen: React.FC<VendorDetailScreenProps> = ({ navigation, rou
                 <View style={styles.workInfo}>
                   <Text style={styles.workTitle}>{work.title}</Text>
                   <View style={styles.workDetails}>
-                    <MaterialIcons name="calendar-today" size={14} color="#666" />
+                    <MaterialIcons name="calendar-today" size={14} color={theme.gray600} />
                     <Text style={styles.workDetailText}>{work.date}</Text>
                   </View>
                   <View style={styles.workDetails}>
-                    <MaterialIcons name="location-on" size={14} color="#666" />
+                    <MaterialIcons name="location-on" size={14} color={theme.gray600} />
                     <Text style={styles.workDetailText}>{work.location}</Text>
                   </View>
                 </View>
@@ -265,11 +266,11 @@ const VendorDetailScreen: React.FC<VendorDetailScreenProps> = ({ navigation, rou
       {/* Action Buttons */}
       <View style={styles.actionButtons}>
         <TouchableOpacity style={styles.contactButton} onPress={contactVendor}>
-          <MaterialIcons name="email" size={20} color="#fff" />
+          <MaterialIcons name="email" size={20} color={theme.buttonText} />
           <Text style={styles.contactButtonText}>Contact</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.addButton} onPress={addToPackage}>
-          <MaterialIcons name="add-shopping-cart" size={20} color="#fff" />
+          <MaterialIcons name="add-shopping-cart" size={20} color={theme.buttonText} />
           <Text style={styles.addButtonText}>Add to Package</Text>
         </TouchableOpacity>
       </View>
@@ -280,7 +281,7 @@ const VendorDetailScreen: React.FC<VendorDetailScreenProps> = ({ navigation, rou
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
   headerImageContainer: {
     height: height * 0.3,
@@ -304,7 +305,7 @@ const styles = StyleSheet.create({
   infoContainer: {
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   infoHeader: {
     flexDirection: 'row',
@@ -317,12 +318,12 @@ const styles = StyleSheet.create({
   vendorName: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 5,
   },
   vendorProvider: {
     fontSize: 16,
-    color: '#666',
+    color: theme.gray600,
   },
   priceContainer: {
     alignItems: 'flex-end',
@@ -330,11 +331,11 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
   },
   discount: {
     fontSize: 14,
-    color: '#F44336',
+    color: theme.primary,
     marginTop: 3,
   },
   ratingAndLocation: {
@@ -348,13 +349,13 @@ const styles = StyleSheet.create({
   },
   ratingText: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
     marginLeft: 5,
     marginRight: 5,
   },
   reviewCount: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
   },
   locationContainer: {
     flexDirection: 'row',
@@ -362,23 +363,23 @@ const styles = StyleSheet.create({
   },
   locationText: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
     marginLeft: 3,
   },
   section: {
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 15,
   },
   description: {
     fontSize: 16,
-    color: '#666',
+    color: theme.textSecondary,
     lineHeight: 24,
   },
   galleryScroll: {
@@ -389,15 +390,19 @@ const styles = StyleSheet.create({
     height: 150,
     borderRadius: 10,
     marginRight: 15,
+    borderWidth: 1,
+    borderColor: theme.borderLight,
   },
   pastWorkContainer: {
     gap: 15,
   },
   workItem: {
     flexDirection: 'row',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     borderRadius: 10,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: theme.borderLight,
   },
   workImage: {
     width: 100,
@@ -410,7 +415,7 @@ const styles = StyleSheet.create({
   workTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 5,
   },
   workDetails: {
@@ -420,7 +425,7 @@ const styles = StyleSheet.create({
   },
   workDetailText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginLeft: 5,
   },
   recommendationsScroll: {
@@ -428,11 +433,13 @@ const styles = StyleSheet.create({
   },
   recommendationCard: {
     width: 150,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     borderRadius: 10,
     padding: 10,
     marginRight: 15,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: theme.borderLight,
   },
   recommendationImage: {
     width: 80,
@@ -443,12 +450,12 @@ const styles = StyleSheet.create({
   recommendationName: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 3,
   },
   recommendationCategory: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginBottom: 5,
   },
   recommendationRating: {
@@ -457,19 +464,19 @@ const styles = StyleSheet.create({
   },
   recommendationRatingText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginLeft: 3,
   },
   actionButtons: {
     flexDirection: 'row',
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: theme.borderLight,
   },
   contactButton: {
     flex: 1,
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 15,
     borderRadius: 8,
     flexDirection: 'row',
@@ -478,14 +485,14 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   contactButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
     fontSize: 16,
     marginLeft: 5,
   },
   addButton: {
     flex: 1,
-    backgroundColor: '#7d5a50',
+    backgroundColor: theme.primary,
     paddingVertical: 15,
     borderRadius: 8,
     flexDirection: 'row',
@@ -494,19 +501,19 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   addButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
     fontSize: 16,
     marginLeft: 5,
   },
   errorText: {
     fontSize: 18,
-    color: '#333',
+    color: theme.primary,
     textAlign: 'center',
     marginTop: 50,
   },
   backButtonText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontSize: 16,
     textAlign: 'center',
     marginTop: 20,

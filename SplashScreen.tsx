@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ImageBackground } from 'react
 import WeddingIcon from './WeddingIcon';
 import app from './firebaseConfig';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
+import theme from './theme'; // Import the theme
 
 interface SplashScreenProps {
   navigation: any;
@@ -88,12 +89,12 @@ const styles = StyleSheet.create({
   weddingText: {
     fontSize: 36,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     letterSpacing: 2,
   },
   plannerText: {
     fontSize: 24,
-    color: '#8b5a2b',
+    color: theme.textSecondary,
     marginTop: 5,
   },
   imageContainer: {
@@ -103,23 +104,24 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: '#fff',
+    color: theme.textLight,
     textAlign: 'center',
     marginBottom: 10,
   },
   subtitle: {
     fontSize: 16,
-    color: '#ddd',
+    color: theme.textLight,
     textAlign: 'center',
     marginBottom: 40,
     paddingHorizontal: 20,
+    opacity: 0.8,
   },
   buttonContainer: {
     width: '100%',
     alignItems: 'center',
   },
   signInButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 15,
     paddingHorizontal: 60,
     borderRadius: 30,
@@ -127,7 +129,7 @@ const styles = StyleSheet.create({
     width: '80%',
     alignItems: 'center',
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: theme.primary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
@@ -138,11 +140,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 60,
     borderRadius: 30,
     borderWidth: 2,
-    borderColor: '#d4af37',
+    borderColor: theme.primary,
     width: '80%',
     alignItems: 'center',
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: theme.primary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
@@ -150,18 +152,18 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: theme.buttonText,
   },
   signUpButtonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
   },
   footer: {
     marginTop: 20,
   },
   footerText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontStyle: 'italic',
   },
 });

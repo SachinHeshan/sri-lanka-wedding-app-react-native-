@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import theme from './theme'; // Import the theme
 
 const WeddingIcon = () => {
   return (
@@ -34,7 +35,7 @@ const styles = StyleSheet.create({
     height: 50,
     borderRadius: 25,
     borderWidth: 3,
-    borderColor: '#d4af37',
+    borderColor: theme.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -43,14 +44,14 @@ const styles = StyleSheet.create({
     height: 30,
     borderRadius: 15,
     borderWidth: 2,
-    borderColor: '#d4af37',
+    borderColor: theme.primary,
   },
   heart: {
     position: 'absolute',
     top: 15,
     width: 15,
     height: 15,
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     transform: [{ rotate: '45deg' }],
   },
   couple: {
@@ -60,7 +61,7 @@ const styles = StyleSheet.create({
   person: {
     width: 15,
     height: 25,
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     borderRadius: 8,
     marginHorizontal: 5,
   },

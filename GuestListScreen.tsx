@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import theme from './theme'; // Import the theme
 
 interface Guest {
   id: string;
@@ -184,7 +185,7 @@ const GuestListScreen: React.FC<GuestListScreenProps> = ({ navigation }) => {
             navigation.navigate('Home');
           }}
         >
-          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Home' && styles.activeNavText]}>Home</Text>
         </TouchableOpacity>
         
@@ -195,7 +196,7 @@ const GuestListScreen: React.FC<GuestListScreenProps> = ({ navigation }) => {
             navigation.navigate('VendorDirectory');
           }}
         >
-          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Search' && styles.activeNavText]}>Search</Text>
         </TouchableOpacity>
         
@@ -206,7 +207,7 @@ const GuestListScreen: React.FC<GuestListScreenProps> = ({ navigation }) => {
             navigation.navigate('WeddingPackage');
           }}
         >
-          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Package' && styles.activeNavText]}>Package</Text>
         </TouchableOpacity>
         
@@ -217,7 +218,7 @@ const GuestListScreen: React.FC<GuestListScreenProps> = ({ navigation }) => {
             navigation.navigate('Checklist');
           }}
         >
-          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Plan' && styles.activeNavText]}>Plan</Text>
         </TouchableOpacity>
         
@@ -228,7 +229,7 @@ const GuestListScreen: React.FC<GuestListScreenProps> = ({ navigation }) => {
             navigation.navigate('Profile');
           }}
         >
-          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Settings' && styles.activeNavText]}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -239,25 +240,25 @@ const GuestListScreen: React.FC<GuestListScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
   header: {
     padding: 20,
     paddingTop: 60,
     alignItems: 'center',
-    backgroundColor: '#f8f8f8',
+    backgroundColor: theme.gray100,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     marginBottom: 5,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.gray600,
   },
   searchContainer: {
     padding: 20,
@@ -267,10 +268,11 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
+    color: theme.primary,
   },
   addGuestContainer: {
     padding: 20,
@@ -279,18 +281,19 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
     marginBottom: 15,
   },
   input: {
     width: '100%',
     padding: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     marginBottom: 10,
+    color: theme.primary,
   },
   sideSelector: {
     flexDirection: 'row',
@@ -300,24 +303,24 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     alignItems: 'center',
     marginHorizontal: 5,
   },
   selectedSideButton: {
-    backgroundColor: '#d4af37',
-    borderColor: '#d4af37',
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
   },
   sideButtonText: {
-    color: '#666',
+    color: theme.gray600,
     fontWeight: '500',
   },
   selectedSideButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
   },
   addButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 12,
     borderRadius: 8,
     alignItems: 'center',
@@ -325,7 +328,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: theme.buttonText,
   },
   statsContainer: {
     flexDirection: 'row',
@@ -333,8 +336,8 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#eee',
-    backgroundColor: '#f8f8f8',
+    borderColor: theme.borderLight,
+    backgroundColor: theme.gray100,
   },
   statBox: {
     alignItems: 'center',
@@ -342,11 +345,11 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
   },
   statLabel: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   guestList: {
@@ -358,7 +361,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 15,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: theme.borderLight,
   },
   guestInfo: {
     flex: 1,
@@ -366,16 +369,16 @@ const styles = StyleSheet.create({
   guestName: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.primary,
   },
   guestEmail: {
     fontSize: 14,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   guestSide: {
     fontSize: 12,
-    color: '#999',
+    color: theme.gray600,
     marginTop: 3,
   },
   rsvpContainer: {
@@ -384,13 +387,13 @@ const styles = StyleSheet.create({
   rsvpStatus: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#999',
+    color: theme.gray600,
   },
   confirmed: {
-    color: '#4CAF50',
+    color: theme.primary,
   },
   declined: {
-    color: '#F44336',
+    color: theme.primary,
   },
   rsvpActions: {
     flexDirection: 'row',
@@ -403,23 +406,23 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
   confirmButton: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: theme.primary,
   },
   declineButton: {
-    backgroundColor: '#F44336',
+    backgroundColor: theme.primary,
   },
   rsvpButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontSize: 12,
     fontWeight: 'bold',
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: theme.borderLight,
   },
   navItem: {
     alignItems: 'center',
@@ -429,16 +432,16 @@ const styles = StyleSheet.create({
   },
   activeNavItem: {
     borderTopWidth: 3,
-    borderTopColor: '#d4af37',
+    borderTopColor: theme.primary,
     paddingTop: 2,
   },
   navText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   activeNavText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: '600',
   },
 });

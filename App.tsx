@@ -15,6 +15,7 @@ import VendorDirectoryScreen from './VendorDirectoryScreen';
 import SetupScreen from './SetupScreen';
 import WeddingPackageScreen from './WeddingPackageScreen';
 import VendorDetailScreen from './VendorDetailScreen';
+import theme from './theme'; // Import the theme
 
 // Create a stack navigator
 const Stack = createNativeStackNavigator();
@@ -25,7 +26,15 @@ export default function App() {
       <Stack.Navigator 
         initialRouteName="Splash"
         screenOptions={{
-          headerShown: false
+          headerShown: false,
+          headerStyle: {
+            backgroundColor: theme.headerBackground,
+          },
+          headerTintColor: theme.textLight,
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            color: theme.textLight,
+          },
         }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
@@ -41,18 +50,21 @@ export default function App() {
         <Stack.Screen name="PhotoGallery" component={PhotoGalleryScreen} />
         <Stack.Screen name="VendorDirectory" component={VendorDirectoryScreen} 
           options={({ route }: any) => ({ 
-            title: route.params?.searchQuery ? `Search Results` : 'Vendor Directory'
+            title: route.params?.searchQuery ? `Search Results` : 'Vendor Directory',
+            headerShown: true,
           })} 
         />
         <Stack.Screen name="VendorDetail" component={VendorDetailScreen} 
           options={{ 
-            title: 'Vendor Details'
+            title: 'Vendor Details',
+            headerShown: true,
           }} 
         />
         <Stack.Screen name="WeddingPackage" component={WeddingPackageScreen} 
-          options={({ route }: any) => ({ 
-            title: 'My Wedding Package'
-          })} 
+          options={{ 
+            title: 'My Wedding Package',
+            headerShown: true,
+          }} 
         />
       </Stack.Navigator>
     </NavigationContainer>

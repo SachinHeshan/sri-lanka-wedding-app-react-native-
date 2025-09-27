@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, Alert, Platform, TextInput, Dimensions } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { MaterialIcons } from '@expo/vector-icons';
+import theme from './theme'; // Import the theme
 
 interface Photo {
   id: string;
@@ -199,7 +200,7 @@ const PhotoGalleryScreen: React.FC<PhotoGalleryScreenProps> = ({ navigation }) =
             navigation.navigate('Home');
           }}
         >
-          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="home" size={24} color={activeTab === 'Home' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Home' && styles.activeNavText]}>Home</Text>
         </TouchableOpacity>
         
@@ -210,7 +211,7 @@ const PhotoGalleryScreen: React.FC<PhotoGalleryScreenProps> = ({ navigation }) =
             navigation.navigate('VendorDirectory');
           }}
         >
-          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="search" size={24} color={activeTab === 'Search' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Search' && styles.activeNavText]}>Search</Text>
         </TouchableOpacity>
         
@@ -221,7 +222,7 @@ const PhotoGalleryScreen: React.FC<PhotoGalleryScreenProps> = ({ navigation }) =
             navigation.navigate('WeddingPackage');
           }}
         >
-          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="shopping-cart" size={24} color={activeTab === 'Package' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Package' && styles.activeNavText]}>Package</Text>
         </TouchableOpacity>
         
@@ -232,7 +233,7 @@ const PhotoGalleryScreen: React.FC<PhotoGalleryScreenProps> = ({ navigation }) =
             navigation.navigate('Checklist');
           }}
         >
-          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="event-note" size={24} color={activeTab === 'Plan' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Plan' && styles.activeNavText]}>Plan</Text>
         </TouchableOpacity>
         
@@ -243,7 +244,7 @@ const PhotoGalleryScreen: React.FC<PhotoGalleryScreenProps> = ({ navigation }) =
             navigation.navigate('Profile');
           }}
         >
-          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? '#d4af37' : '#666'} />
+          <MaterialIcons name="settings" size={24} color={activeTab === 'Settings' ? theme.primary : theme.gray600} />
           <Text style={[styles.navText, activeTab === 'Settings' && styles.activeNavText]}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -254,46 +255,46 @@ const PhotoGalleryScreen: React.FC<PhotoGalleryScreenProps> = ({ navigation }) =
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
   header: {
     padding: 20,
     paddingTop: 60,
     alignItems: 'center',
-    backgroundColor: '#f8f8f8',
+    backgroundColor: theme.gray100,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#d4af37',
+    color: theme.primary,
     marginBottom: 5,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.gray600,
   },
   actionButtons: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.borderLight,
   },
   actionButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
   },
   secondaryButton: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.secondary,
     borderWidth: 1,
-    borderColor: '#d4af37',
+    borderColor: theme.primary,
   },
   actionButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
   },
   gallery: {
@@ -316,12 +317,12 @@ const styles = StyleSheet.create({
   },
   thumbnailCaption: {
     fontSize: 12,
-    color: '#333',
+    color: theme.primary,
     marginTop: 5,
   },
   thumbnailDate: {
     fontSize: 10,
-    color: '#999',
+    color: theme.gray600,
     marginTop: 3,
   },
   photoDetail: {
@@ -338,59 +339,60 @@ const styles = StyleSheet.create({
   },
   photoDate: {
     fontSize: 14,
-    color: '#999',
+    color: theme.gray600,
     marginBottom: 10,
   },
   captionInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.borderLight,
     borderRadius: 8,
     padding: 10,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: theme.gray100,
     height: 80,
     textAlignVertical: 'top',
+    color: theme.primary,
   },
   saveCaptionButton: {
-    backgroundColor: '#d4af37',
+    backgroundColor: theme.primary,
     padding: 10,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 10,
   },
   saveCaptionButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
   },
   deleteButton: {
-    backgroundColor: '#F44336',
+    backgroundColor: theme.primary,
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 10,
   },
   deleteButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
   },
   closeButton: {
-    backgroundColor: '#666',
+    backgroundColor: theme.gray600,
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 10,
   },
   closeButtonText: {
-    color: '#fff',
+    color: theme.buttonText,
     fontWeight: 'bold',
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: theme.borderLight,
   },
   navItem: {
     alignItems: 'center',
@@ -400,16 +402,16 @@ const styles = StyleSheet.create({
   },
   activeNavItem: {
     borderTopWidth: 3,
-    borderTopColor: '#d4af37',
+    borderTopColor: theme.primary,
     paddingTop: 2,
   },
   navText: {
     fontSize: 12,
-    color: '#666',
+    color: theme.gray600,
     marginTop: 3,
   },
   activeNavText: {
-    color: '#d4af37',
+    color: theme.primary,
     fontWeight: '600',
   },
 });
